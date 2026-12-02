@@ -1,0 +1,5 @@
+Project, original UI and synthetic example: Zaid Lattouf / Revenue Investigator.
+Music: “Happy Beats / Business Moves Vol. 12” by Sascha Ende, https://ende.app/en, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Trimmed to 20 seconds, gain adjusted, fade added.
+Sound effects: Kenney, CC0, https://kenney.nl/.
+Video workflow: latent-spaces/brag 0.5.0, commit 669ab9286aa28b6c3ee30e75f181ee74319d012a, MIT. Hyperframes 0.9.19. GSAP 3.15.0.
+Avenir Next is resolved from this Mac, no font file is distributed.

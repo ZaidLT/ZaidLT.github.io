@@ -1,0 +1,14 @@
+Uncharted observatory tour
+
+Product tour of Zaid Lattouf’s Uncharted observatory. The planetary surface and transit geometry are illustrations. The light curve uses Kepler observations from MAST. The copilot segment replays a saved response from 31 October 2026.
+
+Music
+“Adrift Among Infinite Stars” by Scott Buckley, licensed under CC BY 4.0. The film uses the opening 50 seconds with gain adjustments and fades.
+https://www.scottbuckley.com.au/library/adrift-among-infinite-stars/
+https://creativecommons.org/licenses/by/4.0/
+
+Interface sounds
+Kenney, click_003.ogg (CC0).
+
+Data
+NASA Exoplanet Archive and MAST. Kepler light curve kplr011904151-2009350155506_llc.fits. The observatory links measurements to their sources.

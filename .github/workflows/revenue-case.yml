@@ -1,0 +1,75 @@
+name: Verify published revenue case
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'work/ad-revenue/**'
+      - '.github/workflows/revenue-case.yml'
+permissions:
+  contents: read
+  pages: write
+jobs:
+  case-study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the deployed case matches this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          base="https://zaidlt.github.io/work/ad-revenue/"
+          file=work/ad-revenue/index.html
+          matches_release() {
+            curl -fsSL --max-time 15 --retry 1 "${base}?release=${GITHUB_SHA}" -o /tmp/revenue-index &&
+            cmp -s "$file" /tmp/revenue-index
+          }
+          if ! matches_release; then
+            backend=$(gh api "repos/$REPO/pages" --jq '.build_type')
+            if [[ "$backend" == legacy ]]; then
+              gh api --method POST "repos/$REPO/pages/builds" --silent || echo "Rechecking the current Pages build."
+            fi
+            for attempt in {1..20}; do
+              sleep 10
+              if matches_release; then break; fi
+            done
+            matches_release
+          fi
+          for asset in case.js case.css evidence/selected-rows.csv evidence/receipts.json evidence/source.html evidence/publisher-rows.csv evidence/publisher-scenario.json evidence/publisher-source.html walkthrough.mp4 walkthrough.vtt teaser.mp4; do
+            curl -fsSL --max-time 25 "${base}${asset}?release=${GITHUB_SHA}" -o /tmp/revenue-asset
+            cmp "work/ad-revenue/$asset" /tmp/revenue-asset
+          done
+      - name: Exercise the public page on desktop and mobile
+        run: |
+          python -m pip install --quiet playwright==1.56.0
+          python - <<'PY'
+          import json, os, shutil
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              for width in (390, 1440):
+                  page = browser.new_page(viewport={'width':width,'height':900})
+                  page.goto('https://zaidlt.github.io/work/ad-revenue/?release=' + os.environ['GITHUB_SHA'],wait_until='domcontentloaded')
+                  assert page.locator('#amount').inner_text() == '$68,230.11'
+                  page.get_by_text('After recovery',exact=True).click()
+                  assert page.locator('#delta').inner_text() == '−$2,628.54'
+                  page.get_by_text('Before recovery',exact=True).click()
+                  assert page.locator('#delta').inner_text() == '−$5,391.79'
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                  assert page.locator('video').count() == 2
+                  assert page.locator('#how-built + #investigator + #dashboard').count() == 1
+                  assert page.locator('#investigator video source').get_attribute('src') == 'walkthrough.mp4'
+                  assert 'each passed all six' in page.locator('#how-built').inner_text()
+                  page.locator('.number-link').click()
+                  assert page.locator('#rows').get_attribute('open') is not None
+                  assert page.locator('tbody tr').count() == 14
+                  page.get_by_role('link',name='Row 1121',exact=True).click()
+                  assert json.loads(page.locator(':target pre').inner_text())['revenue_usd'] == '449.61'
+                  page.close()
+              browser.close()
+          PY

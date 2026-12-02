@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Revenue Reliability · Zaid Lattouf</title>
+<meta name="description" content="A four-source reporting pipeline and a read-only AI investigator. Follow a synthetic publisher's weekly estimate from a missing report to the rows behind a revenue change.">
+<link rel="stylesheet" href="case.css?v=fa4ef395a4"><script defer src="case.js?v=464d2b4088"></script>
+</head>
+<body>
+<header><a href="../../">Zaid Lattouf</a><nav aria-label="Case study"><a href="#how-built">Engineering</a><a href="#dashboard">Dashboard</a><a href="#evidence">Records</a></nav></header>
+<main>
+<div class="intro">
+<p class="kicker">Ad Revenue Reliability</p>
+<h1>An ad revenue pipeline with an AI investigator</h1>
+<p class="meta stack-line">Python · DuckDB · LangGraph · MCP · Streamlit</p>
+<p>A mobile publisher sees a $5,391.79 drop. Did its apps earn less, or is a report late? I built the reporting pipeline that separates those cases and an AI investigator that shows the records behind its answer.</p>
+<p class="meta">Independent project · Synthetic publisher data · September 2026</p>
+</div>
+<section id="how-built" class="build" aria-labelledby="build-title">
+<h2 id="build-title">How it’s built</h2>
+<figure class="flow" aria-label="Four sources feed shared reporting tables used by both the dashboard and the AI investigator">
+<div class="flow-stage"><h3>Four source feeds</h3><ul class="feed-list">
+<li><b>App events</b><span>Sessions and activity</span></li>
+<li><b>Ad callbacks</b><span>Estimates per impression</span></li>
+<li><b>Mediation reports</b><span>Daily revenue estimate</span></li>
+<li><b>Network reports</b><span>Independent cross-check</span></li>
+</ul></div>
+<div class="flow-stage processing"><h3>Reporting pipeline</h3><strong>Versioned DuckDB tables</strong><p>Match app IDs, remove retries and check which reports arrived.</p></div>
+<div class="flow-stage"><h3>Two ways to investigate</h3><ul class="readers"><li><b>Streamlit dashboard</b><span>Compare weeks and deliveries</span></li><li><b>AI investigator</b><span>Explain a change and cite its rows</span></li></ul></div>
+</figure>
+<ul class="build-notes">
+<li><strong>One revenue estimate.</strong> Mediation supplies the total. I use callback and network estimates to cross-check it without counting the same ads twice.</li>
+<li><strong>One count per event.</strong> I standardised app IDs, UTC dates and USD amounts. Retries count once per event or impression within each publisher and app. Conflicting copies go to review.</li>
+<li><strong>Late and revised reports.</strong> I track which reports each app owes each day. A missing one keeps the week open. A replacement removes any rows the provider withdrew.</li>
+<li><strong>Read-only investigation.</strong> The LangGraph agent uses read-only MCP tools to find missing reports, compare weeks or deliveries, and trace a change to individual rows.</li>
+<li><strong>Checked explanations.</strong> Code binds each amount to a saved query and checks its citation. On the original synthetic dataset, the single agent and the agent team each passed all six test cases. Both withheld the revenue total when Harbor Android’s report was missing.</li>
+</ul>
+<p class="links build-links"><a href="#original-run">Watch the investigator</a><a href="#dashboard">Compare reporting deliveries</a><a href="#evidence">Inspect the source rows</a></p>
+</section>
+<section id="investigator" class="story investigation" aria-labelledby="investigator-title">
+<h2 id="investigator-title">Watch the investigator trace a finding to its source</h2>
+<figure id="original-run" class="investigation-film"><video controls preload="none" playsinline poster="investigation.jpg" aria-label="Recorded investigation on the original test dataset"><source src="walkthrough.mp4" type="video/mp4"><track kind="captions" src="walkthrough.vtt" srclang="en" label="English"><a href="walkthrough.mp4">Download investigation</a></video><figcaption><span>48 seconds · Original, smaller test dataset · <a href="evidence/receipts.json">Recording’s receipts</a> · <a href="evidence/source.html">Original rows</a></span></figcaption></figure>
+</section>
+<section id="dashboard" aria-labelledby="dashboard-title" class="ledger">
+<div class="ledger-head"><div><p class="kicker">Aster Games · Four apps · Synthetic scenario</p><h2 id="dashboard-title">Weekly ad revenue</h2></div>
+<fieldset><legend class="sr">Select reporting delivery</legend>
+<label><input type="radio" name="snapshot" value="before" checked><span>Before recovery</span></label>
+<label><input type="radio" name="snapshot" value="after"><span>After recovery</span></label></fieldset></div>
+<div aria-live="polite" aria-atomic="true"><div class="measures">
+<div><span>Sep 14–20 · Baseline</span><strong>$73,621.90</strong></div>
+<div><span id="measure-label">Sep 21–27 · Observed so far</span><strong id="amount">$68,230.11</strong></div>
+<div><span id="delta-label">Apparent change</span><strong id="delta">−$5,391.79</strong></div></div>
+<p class="coverage"><b id="coverage">27 of 28 app-days reported.</b> <span id="note">Harbor Android’s September 27 report is missing. The full weekly estimate is still unknown.</span></p></div>
+<noscript><p>After recovery, all 28 app-days are present. The weekly estimate is $70,993.36, down $2,628.54.</p></noscript>
+<div class="bridge"><h3>What explains the $5,391.79 gap?</h3><div class="bar" aria-hidden="true"><i style="flex:2763250000"></i><i style="flex:2628540000"></i></div><div class="bar-key">
+<p><b>$2,763.25 <small>51.2%</small></b><span>Added by the late report</span></p>
+<p><b>$2,628.54 <small>48.8%</small></b><span>Week-over-week decline after all reports arrived</span></p></div></div></section>
+<aside class="revision"><strong>What if the provider revises a report?</strong><p>A different publisher, Cedar Studios, received a replacement report for Ember iOS on September 23. The provider removed one row. Replacing that day’s snapshot moved the estimate from $2,744.08 to $2,494.08. Appending it would have counted the old rows again.</p></aside>
+<section id="orchard-decline" class="story"><p class="kicker">Segment analysis</p><h2>Which app accounted for the decline?</h2>
+<p>Once all four apps reported, Orchard Android accounted for $1,651.03 of Aster’s remaining $2,628.54 decline. Within Orchard, the biggest drop came from rewarded ads served by Beacon in the US. That segment fell <a class="number-link" href="#evidence">$1,391.16</a>. The reports locate the change. Its cause is still open.</p>
+<figure class="project-teaser"><video controls preload="none" playsinline poster="teaser.jpg" aria-label="Revenue Investigator teaser using the original test dataset"><source src="teaser.mp4" type="video/mp4"><a href="teaser.mp4">Download teaser</a></video><figcaption><strong>Project teaser</strong><span>20 seconds · Original dataset · <a href="credits.txt">Credits</a></span></figcaption></figure></section>
+<section id="evidence" tabindex="-1" class="story"><p class="kicker">Supporting records</p><h2>The 14 rows behind $1,391.16</h2>
+<p>One report row per day covers Orchard Android’s US rewarded ads on Beacon. The first seven rows sum to <b>$2,382.30</b>. The next seven sum to <b>$991.14</b>. Open any row to see its impression count, report version and extraction time.</p>
+<details id="rows"><summary>Inspect the 14 report rows</summary><table><caption>Publisher-scale synthetic mediation report</caption><thead><tr><th scope="col">Date (UTC)</th><th scope="col">Revenue (USD)</th><th scope="col">Report row</th></tr></thead><tbody><tr><td>2026-09-14</td><td>$449.61</td><td><a href="evidence/publisher-source.html#row-1121">Row 1121</a></td></tr>
+<tr><td>2026-09-15</td><td>$357.91</td><td><a href="evidence/publisher-source.html#row-1137">Row 1137</a></td></tr>
+<tr><td>2026-09-16</td><td>$249.60</td><td><a href="evidence/publisher-source.html#row-1153">Row 1153</a></td></tr>
+<tr><td>2026-09-17</td><td>$287.02</td><td><a href="evidence/publisher-source.html#row-1169">Row 1169</a></td></tr>
+<tr><td>2026-09-18</td><td>$239.32</td><td><a href="evidence/publisher-source.html#row-1185">Row 1185</a></td></tr>
+<tr><td>2026-09-19</td><td>$414.31</td><td><a href="evidence/publisher-source.html#row-1201">Row 1201</a></td></tr>
+<tr><td>2026-09-20</td><td>$384.53</td><td><a href="evidence/publisher-source.html#row-1217">Row 1217</a></td></tr>
+<tr><td>2026-09-21</td><td>$212.52</td><td><a href="evidence/publisher-source.html#row-1233">Row 1233</a></td></tr>
+<tr><td>2026-09-22</td><td>$85.69</td><td><a href="evidence/publisher-source.html#row-1249">Row 1249</a></td></tr>
+<tr><td>2026-09-23</td><td>$130.08</td><td><a href="evidence/publisher-source.html#row-1265">Row 1265</a></td></tr>
+<tr><td>2026-09-24</td><td>$191.21</td><td><a href="evidence/publisher-source.html#row-1281">Row 1281</a></td></tr>
+<tr><td>2026-09-25</td><td>$95.79</td><td><a href="evidence/publisher-source.html#row-1297">Row 1297</a></td></tr>
+<tr><td>2026-09-26</td><td>$165.32</td><td><a href="evidence/publisher-source.html#row-1313">Row 1313</a></td></tr>
+<tr><td>2026-09-27</td><td>$110.53</td><td><a href="evidence/publisher-source.html#row-1329">Row 1329</a></td></tr></tbody></table></details>
+<p class="links"><a href="evidence/publisher-scenario.json">Scenario query receipts (JSON)</a><a href="evidence/publisher-rows.csv" download>14 scenario rows (CSV)</a></p>
+<p class="method"><strong>About the dataset.</strong> For this example I multiplied impressions and revenue in both daily reporting feeds by 1,000, rounded each report row to cents, and rebuilt both deliveries. The reporting dates and missing or revised rows stayed the same. The agent recordings and evaluation use the original four-feed dataset.</p>
+</section>
+</main><footer><a href="../../">Zaid Lattouf · Engineering portfolio</a></footer>
+<script type="application/json" id="delivery-values">{"before": {"measure-label": "Sep 21–27 · Observed so far", "amount": "$68,230.11", "delta-label": "Apparent change", "delta": "−$5,391.79", "coverage": "27 of 28 app-days reported.", "note": "Harbor Android’s September 27 report is missing. The full weekly estimate is still unknown."}, "after": {"measure-label": "Sep 21–27 · Complete estimate", "amount": "$70,993.36", "delta-label": "Week-over-week change", "delta": "−$2,628.54", "coverage": "28 of 28 app-days reported.", "note": "The late Harbor Android report added $2,763.25 to the same week’s estimate."}}</script>
+</body></html>

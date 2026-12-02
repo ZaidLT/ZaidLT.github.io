@@ -1,0 +1,90 @@
+.independent-projects {
+  scroll-margin-top: 1.5rem;
+}
+.observatory-project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.7vw, 4rem);
+  scroll-margin-top: 1.5rem;
+}
+.observatory-copy h3 {
+  font-size: clamp(1.6rem, 2.75vw, 2.7rem);
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  max-width: 21ch;
+  margin: 0 0 1rem;
+}
+.observatory-copy p + p {
+  margin-top: .8rem;
+}
+.observatory-copy .upstream-links {
+  margin-top: .6rem;
+}
+.observatory-film {
+  margin: 0;
+  min-width: 0;
+}
+.observatory-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #06080b;
+  border: 1px solid #3c4559;
+  border-radius: .65rem;
+}
+.observatory-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin-top: .6rem;
+  color: #c5cbd7;
+  font-size: .9rem;
+}
+.observatory-film figcaption a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+.independent-revenue {
+  border-top: 1px solid #313844;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+.independent-revenue p {
+  max-width: 68ch;
+}
+@media (max-width: 799px) {
+  .observatory-project { grid-template-columns: 1fr; gap: .8rem; }
+  .observatory-copy h3 { max-width: 25ch; }
+  .observatory-copy p { max-width: 66ch; }
+}
+.observatory-player { position: relative; }
+.tour-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  padding: clamp(.65rem, 1.6vw, 1.4rem);
+  border: 0;
+  border-radius: .65rem;
+  background: transparent;
+  cursor: pointer;
+}
+.tour-play[hidden] { display: none; }
+.tour-play span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .9rem;
+  border-radius: 2rem;
+  color: #0a1120;
+  background: #f4f6fa;
+  font: 600 .95rem/1.2 Archivo,sans-serif;
+}
+.tour-play:hover span, .tour-play:focus-visible span { background: #ffb99e; }
+.tour-play:focus-visible { outline: 3px solid #ffb99e; outline-offset: 3px; }

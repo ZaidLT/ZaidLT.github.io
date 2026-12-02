@@ -1,0 +1,237 @@
+{
+  "synthetic": true,
+  "unit": "integer USD micros",
+  "periods": {
+    "initial": {
+      "run_id": "initial-0745a94dd1a1dae0",
+      "receipt_id": "initial-0745a94dd1a1dae0/query-0d3b5a06af976b8bc95e",
+      "publisher_id": "pub_aster",
+      "app_ids": [
+        "harbor_android",
+        "harbor_ios",
+        "orchard_android",
+        "orchard_ios"
+      ],
+      "start_date": "2026-09-21",
+      "end_date": "2026-09-27",
+      "baseline_start": "2026-09-14",
+      "baseline_end": "2026-09-20",
+      "current_revenue_micros": null,
+      "previous_revenue_micros": 73621667,
+      "change_micros": null,
+      "change_percent": null,
+      "completeness": {
+        "comparison": false
+      }
+    },
+    "recovery": {
+      "run_id": "recovery-33abe0568e3b5252",
+      "receipt_id": "recovery-33abe0568e3b5252/query-a20845a1031187ac3c5d",
+      "publisher_id": "pub_aster",
+      "app_ids": [
+        "harbor_android",
+        "harbor_ios",
+        "orchard_android",
+        "orchard_ios"
+      ],
+      "start_date": "2026-09-21",
+      "end_date": "2026-09-27",
+      "baseline_start": "2026-09-14",
+      "baseline_end": "2026-09-20",
+      "current_revenue_micros": 70993184,
+      "previous_revenue_micros": 73621667,
+      "change_micros": -2628483,
+      "change_percent": -3.570257380887613,
+      "completeness": {
+        "comparison": true
+      }
+    }
+  },
+  "initial_observed_micros": 68229946,
+  "newly_reported_micros": 2763238,
+  "revision_micros": -250000,
+  "orchard_period": {
+    "run_id": "recovery-33abe0568e3b5252",
+    "receipt_id": "recovery-33abe0568e3b5252/query-7a750ae96d30b180e6d7",
+    "publisher_id": "pub_aster",
+    "app_ids": [
+      "orchard_android"
+    ],
+    "start_date": "2026-09-21",
+    "end_date": "2026-09-27",
+    "baseline_start": "2026-09-14",
+    "baseline_end": "2026-09-20",
+    "current_revenue_micros": 16595152,
+    "previous_revenue_micros": 18246171,
+    "change_micros": -1651019,
+    "change_percent": -9.04857791807388,
+    "completeness": {
+      "comparison": true
+    }
+  },
+  "supporting_queries": [
+    {
+      "run_id": "recovery-33abe0568e3b5252",
+      "publisher_id": "pub_aster",
+      "app_ids": [
+        "orchard_android"
+      ],
+      "start_date": "2026-09-21",
+      "end_date": "2026-09-27",
+      "completeness": {
+        "revenue": true,
+        "activity": false,
+        "expected_app_days": 7,
+        "present_app_days": 7,
+        "ready_revenue_app_days": 7
+      },
+      "receipt_id": "recovery-33abe0568e3b5252/query-cbdab87a012e074c243f",
+      "revenue_micros": 16595152
+    },
+    {
+      "run_id": "recovery-33abe0568e3b5252",
+      "publisher_id": "pub_aster",
+      "app_ids": [
+        "orchard_android"
+      ],
+      "start_date": "2026-09-14",
+      "end_date": "2026-09-20",
+      "completeness": {
+        "revenue": true,
+        "activity": false,
+        "expected_app_days": 7,
+        "present_app_days": 7,
+        "ready_revenue_app_days": 7
+      },
+      "receipt_id": "recovery-33abe0568e3b5252/query-ca84aa8d08b756cb4c18",
+      "revenue_micros": 18246171
+    }
+  ],
+  "segment": {
+    "country": "US",
+    "network": "Beacon",
+    "ad_format": "rewarded",
+    "current_micros": 991141,
+    "previous_micros": 2382295,
+    "current_impressions": 85,
+    "previous_impressions": 101,
+    "change_micros": -1391154,
+    "current_ecpm_usd": 11.660482352941177,
+    "previous_ecpm_usd": 23.587079207920794
+  },
+  "lineage": [
+    {
+      "date": "2026-09-14",
+      "revenue_micros": 449610,
+      "impressions": 17,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1121,
+      "evidence_id": "recovery-33abe0568e3b5252/efbd230e6e94fc5d43936975"
+    },
+    {
+      "date": "2026-09-15",
+      "revenue_micros": 357908,
+      "impressions": 16,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1137,
+      "evidence_id": "recovery-33abe0568e3b5252/0f39cddf8b9a7c92be9ac697"
+    },
+    {
+      "date": "2026-09-16",
+      "revenue_micros": 249597,
+      "impressions": 13,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1153,
+      "evidence_id": "recovery-33abe0568e3b5252/ee63e2e62158422937f104fb"
+    },
+    {
+      "date": "2026-09-17",
+      "revenue_micros": 287015,
+      "impressions": 13,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1169,
+      "evidence_id": "recovery-33abe0568e3b5252/54311e4dfeedd10062c8b891"
+    },
+    {
+      "date": "2026-09-18",
+      "revenue_micros": 239321,
+      "impressions": 11,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1185,
+      "evidence_id": "recovery-33abe0568e3b5252/993cbd6eb806de74887aabdd"
+    },
+    {
+      "date": "2026-09-19",
+      "revenue_micros": 414310,
+      "impressions": 16,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1201,
+      "evidence_id": "recovery-33abe0568e3b5252/3d741fa465c96339f726f430"
+    },
+    {
+      "date": "2026-09-20",
+      "revenue_micros": 384534,
+      "impressions": 15,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1217,
+      "evidence_id": "recovery-33abe0568e3b5252/83bf548ae713b9c7157e50b2"
+    },
+    {
+      "date": "2026-09-21",
+      "revenue_micros": 212517,
+      "impressions": 18,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1233,
+      "evidence_id": "recovery-33abe0568e3b5252/e1f8cd146fdcf482b4adf7d2"
+    },
+    {
+      "date": "2026-09-22",
+      "revenue_micros": 85692,
+      "impressions": 9,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1249,
+      "evidence_id": "recovery-33abe0568e3b5252/0779c5a17cd24560be439143"
+    },
+    {
+      "date": "2026-09-23",
+      "revenue_micros": 130084,
+      "impressions": 11,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1265,
+      "evidence_id": "recovery-33abe0568e3b5252/df0985e166891046cfc2caa3"
+    },
+    {
+      "date": "2026-09-24",
+      "revenue_micros": 191205,
+      "impressions": 17,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1281,
+      "evidence_id": "recovery-33abe0568e3b5252/17d334c28518223a85d28c5c"
+    },
+    {
+      "date": "2026-09-25",
+      "revenue_micros": 95791,
+      "impressions": 6,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1297,
+      "evidence_id": "recovery-33abe0568e3b5252/55d53852446eec84ce1b67e7"
+    },
+    {
+      "date": "2026-09-26",
+      "revenue_micros": 165323,
+      "impressions": 14,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1313,
+      "evidence_id": "recovery-33abe0568e3b5252/ef756d91d79adc5fdfc0f2ce"
+    },
+    {
+      "date": "2026-09-27",
+      "revenue_micros": 110529,
+      "impressions": 10,
+      "source_file": "raw/initial/mediation.csv",
+      "source_row": 1329,
+      "evidence_id": "recovery-33abe0568e3b5252/56cb3c5aaf9ddf887bb1c2ed"
+    }
+  ],
+  "source_file_sha256": "457011de8e3d836854f5201dcccfd026c2197e4d415dfcf4601d94e5b21695b7"
+}
